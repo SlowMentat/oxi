@@ -12,7 +12,7 @@ import org.springframework.data.jpa.repository.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-public interface OutfitRepositoryCustom{
+public interface OutfitRepositoryCustom /*extends PagingAndSortingRepository<Outfit, Long>*/{
 	@Query(value="")
 	Page<OutfitDto> findByProfileId(Long id, Pageable pageable);
 }

@@ -1,0 +1,100 @@
+package oxi.repositories;
+
+import oxi.models.*;
+import oxi.models.dto.OutfitDto;
+import oxi.models.dto.ContentDto;
+import oxi.models.dto.ItemDto;
+import oxi.models.projection.OutfitProjection;
+import oxi.models.projection.ContentProjection;
+import oxi.repositories.ContentRepositoryCustom;
+
+//import org.hibernate.Query;
+import org.hibernate.transform.*;
+import org.hibernate.SQLQuery;
+import org.hibernate.*;
+
+import org.springframework.beans.factory.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageImpl;
+
+import javax.persistence.PersistenceContext;
+import javax.persistence.EntityManager;
+import javax.persistence.Tuple;
+import javax.persistence.Transient;
+//import javax.persistence.Query;
+
+import java.lang.Long;
+import static java.lang.Math.toIntExact;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.stream.Collectors;
+
+import org.hibernate.Session;
+import org.hibernate.type.LongType;
+
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+//import org.apache.spark.sql.types.LongType;
+
+//import org.springframework.data.domain.Page;
+
+public class ContentRepositoryImpl implements ContentRepositoryCustom {	
+	@Transient
+	private static final Logger logger = LogManager.getLogger(OutfitRepositoryImpl.class);
+	
+	@Autowired
+	@PersistenceContext
+	private EntityManager entityManager;
+
+	/*private static String buildPagedQuery(String query, Pageable page){
+
+	}*/
+
+	public List<ContentDto> findByOutfitId(Long id){
+		Session session = entityManager.unwrap(Session.class);
+		Content content;
+		Item item;
+		List<ContentDto> contentDtos = new ArrayList<ContentDto>();
+		ArrayList<ItemDto> items;
+		//HashMap used to build OutfitDTO with nested List<Content>
+		HashMap<Content, ArrayList<ItemDto>> contentToItemMap = new HashMap<Content, ArrayList<ItemDto>>();
+		//Example 553. Hibernate native query selecting entities with joined one-to-many association
+		String contentQ = "select {c.*}, {i.*} " +
+			"from item i, content c " +
+			"join item_content ic on c.id = ic.content_id "+
+			"where c.outfit_id = :outfitId and i.id = ic.item_id "+
+			"union all select c.*, null, null, null, null, null, null, null " +
+			"from content c, item_content ic " +
+			"where c.outfit_id = :outfitId and not c.id = ic.content_id";
+
+		List<Object[]> contentItemTuples = session.createSQLQuery(contentQ)
+			.addEntity("c", Content.class)
+			.addEntity("i", Item.class)
+			.setParameter("outfitId", id)
+			.list();
+		for(Object[] tuple : contentItemTuples){
+			//put <key, value> into HasMap
+			content = (Content)tuple[0];
+			item = (Item)tuple[1];
+			logger.debug("(Content)tuple[0] = " + content);
+			logger.debug("(Item)tuple[1] = " + item);
+			if(!contentToItemMap.containsKey(content)){
+				items = new ArrayList<ItemDto>(9);
+			}else{
+				items = contentToItemMap.get(content);
+			}
+			if(item != null) items.add(new ItemDto(item.getId(), item.getPositionx(), item.getPositiony(), item.getLink(), item.getType(), item.getSize()));
+			contentToItemMap.put(content, items);
+		}
+
+		for(Content c : contentToItemMap.keySet()){
+			contentDtos.add(new ContentDto(c.getId(), c.getCoverpicuri(), contentToItemMap.get(c)));
+		}
+
+		return contentDtos;//outfitDtos;
+	}
+}
