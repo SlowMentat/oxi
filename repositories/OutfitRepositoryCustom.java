@@ -2,6 +2,7 @@ package oxi.repositories;
 
 import oxi.models.projection.OutfitProjection;
 import oxi.models.dto.OutfitDto;
+import oxi.models.Outfit;
 import oxi.models.*;
 
 import java.lang.*;
@@ -15,7 +16,8 @@ import org.springframework.data.domain.Pageable;
 public interface OutfitRepositoryCustom /*extends PagingAndSortingRepository<Outfit, Long>*/{
 	@Query(value="")
 	Page<OutfitDto> findByProfileId(UUID id, Pageable pageable);
-
+	@Query(value="")
+	Page<Outfit> findAll(Pageable pageable);
 	//@Query(value="")
 	//Outfit persist(Outfit outfit);
 }
