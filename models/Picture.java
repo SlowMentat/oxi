@@ -33,6 +33,7 @@ public class Picture extends RelatedEntity implements Serializable, Identifiable
 	private String idText;	
 	private String smalluri;
 	private String largeuri;
+	private String thumbnailuri;
 	
 	@OneToOne(cascade=CascadeType.ALL)
 	//@JoinColumn(name="content_id")
@@ -44,6 +45,13 @@ public class Picture extends RelatedEntity implements Serializable, Identifiable
 	
 	public Picture(){
 	}
+
+	public Picture(UUID id, String thumbnailuri, String smalluri, String largeuri){
+		this.id = id;
+		this.thumbnailuri = thumbnailuri;
+		this.smalluri = smalluri;
+		this.largeuri = largeuri;
+	}
 	
 	//Getters
 	//@Override
@@ -51,6 +59,7 @@ public class Picture extends RelatedEntity implements Serializable, Identifiable
 	public String getIdText(){return this.idText;}
 	public String getSmalluri(){return this.smalluri;}
 	public String getLargeuri(){return this.largeuri;}
+	public String getThumbnailuri(){return this.thumbnailuri;}
 	public Content getContent(){return this.content;}
 	
 	//Setters
@@ -59,15 +68,16 @@ public class Picture extends RelatedEntity implements Serializable, Identifiable
 	//public void setIdText(String idText){this.idText = idText;}
 	public void setSmalluri(String smalluri){this.smalluri = smalluri;}
 	public void setLargeuri(String largeuri){this.largeuri = largeuri;}
+	public void setThumbnailuri(String thumbnailuri){this.thumbnailuri = thumbnailuri;}
 	public void setContent(Content content){
 		logger.warn("setting Content property of Picture POJO");
-		this.content = content;
-		/*if(content != null){
+		//this.content = content;
+		if(content != null){
 			this.content = content;
 			if(this.content.getPicture() != this) this.content.setPicture(this);
 		}else{
 			logger.warn("Content parameter is null");
-		}*/
+		}
 	}
 	
 	@Override
@@ -76,10 +86,11 @@ public class Picture extends RelatedEntity implements Serializable, Identifiable
         StringBuilder sb = new StringBuilder("\nid: ").append(this.id)
 			.append("\nsmalluri: ").append(this.smalluri)
 			.append("\nlargeuri:").append(this.largeuri)
+			.append("\nthumbnail:").append(this.thumbnailuri)
 			.append("\ncontent: ");
 		if(this.content != null){		
 			logger.debug("building outfit string");
-			sb.append(this.content.getId());
+			sb.append(this.content.getIdText());
 		}else{
 			logger.debug("profile.content is null");
 		}
