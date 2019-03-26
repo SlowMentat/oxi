@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.*;
+import org.springframework.web.bind.annotation.*;
 
 //import org.springframework.data.rest.webmvc.PersistentEntityResourceAssembler;
 import org.springframework.hateoas.*;
@@ -89,6 +90,12 @@ public class ConsumerController{
 	@Autowired
 	private ConsumerService consumerService;
 	private static final Logger logger = LogManager.getLogger(ConsumerController.class);
+
+	/*@RequestMapping(value="*", method=RequestMethod.OPTIONS)
+	public ResponseEntity<?> preflight(){
+		logger.debug("yo!");
+		return new ResponseEntity<>(null, HttpStatus.OK);
+	}*/
 
 	//@Secured ({"ROLE_USER"})
 	@RequestMapping(value="/uploadPhoto", method=RequestMethod.POST)
@@ -219,17 +226,14 @@ public class ConsumerController{
 	//@PreAuthorize("#name == principal.username")
 	@Secured({"READ_PRIVILEGE", "WRITE_PRIVILEGE"})
 	@RestResource(exported = true)
+	@CrossOrigin(origins = "https://oxisalechannel.com")
 	@RequestMapping(value="/outfit/{id}", method=RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public HttpEntity<?> readOutfit(@PathVariable("id") String id){
 		return new ResponseEntity<>(consumerService.readOutfit(id), HttpStatus.OK);
 	}
 
-	/*@RestResource(exported = true)
-	@RequestMapping(value = "/outfits/{profileId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<?>> readOutfits(@PathVariable("profileId") Long profileId, @PageableDefault Pageable pageable){
-		return new ResponseEntity<>(consumerService.readOutfits(profileId, pageable), HttpStatus.OK);
-	}*/
 	@RestResource(exported = true)
+	@CrossOrigin(origins = "https://oxisalechannel.com")
 	@RequestMapping(value = "/outfits/{username}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> readOutfits(@PathVariable("username") String username, @PageableDefault Pageable pageable){
 		logger.debug("username = <" + username + ">");
@@ -237,6 +241,7 @@ public class ConsumerController{
 	}
 
 	@RestResource(exported = true)
+	@CrossOrigin(origins = "https://oxisalechannel.com")
 	@RequestMapping(value = "/outfits", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> readOutfits(final Principal principal, @PageableDefault Pageable pageable, @RequestParam(value="filter", required=false) String filter){
 		if(filter == null || filter.isEmpty()){
