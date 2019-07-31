@@ -18,31 +18,26 @@ import org.hibernate.annotations.GenericGenerator;
 
 @Entity
 @Table(name="privilege")
-public class Privilege implements Serializable, Identifiable<Long>{
-  
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id; 
-    private String name;
+public class Privilege extends BasePrivilege{//} implements Serializable, Identifiable<Long>{
  
     @ManyToMany(mappedBy = "privileges")
     private Collection<Role> roles;
 
     public Privilege(){
-
+    	super();
     }
 
     public Privilege(String name){
-    	this.name = name;
+    	super(name);
     }
     //Getter
-	public Long getId(){return this.id;}
-    public String getName(){return this.name;}
+	//public Long getId(){return this.id;}
+    //public String getName(){return this.name;}
 	public Collection<Role> getRoles(){return this.roles;}
 
     //Setter
-	public void setId(Long id){this.id = id;}
-    public void setName(String name){this.name = name;}
+	//public void setId(Long id){this.id = id;}
+    //public void setName(String name){this.name = name;}
     /*public void setRoles(List<Role> roles){
 		this.roles = this.<Role, Privilege>setManyToManyParents(roles, this.roles, this);
 	}

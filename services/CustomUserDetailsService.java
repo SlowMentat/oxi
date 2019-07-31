@@ -26,7 +26,7 @@ import org.springframework.context.MessageSource;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 
-@Service("customeUserDetailsService")
+@Service("customUserDetailsService")
 @Transactional
 public class CustomUserDetailsService implements UserDetailsService{
 	private static final Logger logger = LogManager.getLogger(CustomUserDetailsService.class);

@@ -32,7 +32,7 @@ public class Role extends RelatedEntity implements Serializable, Identifiable<Lo
     }
 
     @ManyToMany(mappedBy = "roles")
-    private Collection<User> users;
+    private Collection</*BaseAccount*/User> users;
 	    
 	@ManyToMany
 	@JoinTable(

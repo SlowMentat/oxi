@@ -26,3 +26,4 @@ public class OnRegistrationCompleteEvent extends ApplicationEvent {
 	public Locale getLocale(){return this.locale;}
 	public User getUser(){return this.user;}
 }
+
