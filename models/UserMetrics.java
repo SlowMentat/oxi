@@ -41,10 +41,6 @@ public class UserMetrics implements Serializable, Identifiable<UUID>
 	@Column(name = "id_text", updatable = false, insertable = false)
 	private String idText;
 	private String bodyShape;
-	@Column(nullable=false, columnDefinition="BOOLEAN default false")
-	private boolean mens;
-	@Column(nullable=false, columnDefinition="BOOLEAN default false")
-	private boolean womens;
 	private float height;
 	private float neck;
 	private float fullShoulder;
@@ -59,6 +55,10 @@ public class UserMetrics implements Serializable, Identifiable<UUID>
 	private float pantInseam;
 	private float thigh;
 	private float calf;
+	@Column(nullable=false, columnDefinition="BOOLEAN default false")
+	private boolean mens;
+	@Column(nullable=false, columnDefinition="BOOLEAN default false")
+	private boolean womens;
 
 	@OneToOne(cascade=CascadeType.ALL)
 	@JsonIdentityReference(alwaysAsId=true)

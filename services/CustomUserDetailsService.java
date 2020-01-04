@@ -45,6 +45,7 @@ public class CustomUserDetailsService implements UserDetailsService{
 		boolean accountNonLocked = true;
 		try{
 			User user = userRepository.findByUsername(username);
+
 			if (user == null) {
 				throw new UsernameNotFoundException("No user found with username: " + username);
 			    //return new org.springframework.security.core.userdetails.User(
@@ -56,7 +57,8 @@ public class CustomUserDetailsService implements UserDetailsService{
 			    //	true, 
 			    //	getAuthorities(Arrays.asList(roleRepository.findByName("ROLE_USER")))
 			    //);
-			}	
+			}
+
 			return new org.springframework.security.core.userdetails.User(
 				user.getUsername(), 
 				user.getPassword(), 
@@ -72,7 +74,9 @@ public class CustomUserDetailsService implements UserDetailsService{
 	}
 	
 	private Collection<? extends GrantedAuthority> getAuthorities(Collection<Role> roles){	
-		return getGrantedAuthorities(getPrivileges(roles));
+
+		List<String> privileges = getPrivileges(roles);
+		return getGrantedAuthorities(privileges);
 	}
 	
 	private List<String> getPrivileges(Collection<Role> roles) {		
@@ -92,6 +96,7 @@ public class CustomUserDetailsService implements UserDetailsService{
 	
 	private List<GrantedAuthority> getGrantedAuthorities(List<String> privileges){
 		List<GrantedAuthority> authorities = new ArrayList<>();
+		
 		for (String privilege : privileges) {
 			authorities.add(new SimpleGrantedAuthority(privilege));
 		}
