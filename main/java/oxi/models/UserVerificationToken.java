@@ -20,28 +20,13 @@ import org.hibernate.annotations.GenericGenerator;
 
 @Entity
 @Table(name="user_verification_token")
-//@JsonIdentityInfo(generator=ObjectIdGenerators.PropertyGenerator.class, property="id", scope=UserVerificationToken.class)
-public class UserVerificationToken extends BaseVerificationToken{//implements Serializable, Identifiable<Long>{
-	private static final int EXPIRATION = 60 * 24;
-
-	//@Id
-	//@GeneratedValue(strategy = GenerationType.AUTO)
-	//private Long id;
-	//private String token;
-
+public class UserVerificationToken extends BaseVerificationToken{
+	// 24 hour token expiration period
+	private static final int EXPIRATION_PERIOD = 60 * 24;
 
 	@OneToOne(targetEntity = User.class, fetch = FetchType.EAGER)
 	@JoinColumn(nullable = false, name = "user_id")
 	private User user;
-	//@Column(name = "expiry_date")
-	//private Date expiryDate;
-//
-	//private Date calculateExpiryDate(final int expiryTimeInMinutes){
-	//	Calendar calendar = Calendar.getInstance();
-	//	calendar.setTime(new Timestamp(calendar.getTime().getTime()));
-	//	calendar.add(Calendar.MINUTE, expiryTimeInMinutes);
-	//	return new Date(calendar.getTime().getTime());
-	//}
 
 	//Constructor/s
 	public UserVerificationToken(){
@@ -49,24 +34,19 @@ public class UserVerificationToken extends BaseVerificationToken{//implements Se
 	}
 
 	public UserVerificationToken(final String token){
-		super(token);
-		//this.token = token;
-		//this.expiryDate = this.calculateExpiryDate(UserVerificationToken.EXPIRATION);
+		super(token, EXPIRATION_PERIOD);
 	}
 
 	public UserVerificationToken(final String token, final User user){
-		super(token);
-		//this.token=token;
+		super(token, EXPIRATION_PERIOD);
 		this.user=user;
-		//this.expiryDate=calculateExpiryDate(UserVerificationToken.EXPIRATION);
 	}
 
 	//Getters
-	//public Long getId(){return this.id;}
 	public User getUser(){return this.user;}
-	//public Date getExpiryDate(){return this.expiryDate;}
+	public static int getExpirationPeriod(){return EXPIRATION_PERIOD;}
 
 	//Setters
-	//public void setId(Long id){this.id = id;}
 	public void setUser(User user){this.user = user;}
+
 }
