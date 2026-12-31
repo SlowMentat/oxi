@@ -1,5 +1,6 @@
 package oxi.security;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 
 import org.springframework.http.HttpHeaders;
@@ -52,22 +53,25 @@ public class TokenBasedAuthorizationFilter extends BasicAuthenticationFilter{
 
 		if(authorizationToken != null && authorizationToken.startsWith(TOKEN_PREFIX)){
 			authorizationToken = authorizationToken.replaceFirst(TOKEN_PREFIX, "");
-			String username = Jwts.parser()
-				.setSigningKey(Base64.getEncoder().encodeToString(secret.getBytes()))
-				.parseClaimsJws(authorizationToken)
-				.getBody()
-				.getSubject();
+			try{
+				String username = Jwts.parser()
+					.setSigningKey(Base64.getEncoder().encodeToString(secret.getBytes()))
+					.parseClaimsJws(authorizationToken)
+					.getBody()
+					.getSubject();
 
-			logger.debug("username = " + username);
+				logger.debug("username = " + username);
 
-			SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(username, null, Collections.emptyList()));
+				SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(username, null, Collections.emptyList()));
+			}catch(JwtException | IllegalArgumentException e){
+				logger.debug("Ignoring invalid or expired token: " + e.getMessage());
+			}
 		}
 
 		chain.doFilter(request, response);
 	}
 
 	public void setSecret(String secret){
-		logger.debug("setting secret to " + secret);
 		this.secret = secret;
 	}
 }

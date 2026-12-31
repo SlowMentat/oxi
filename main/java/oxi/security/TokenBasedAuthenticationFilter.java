@@ -127,7 +127,6 @@ public class TokenBasedAuthenticationFilter extends UsernamePasswordAuthenticati
 
 	@Override
 	protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, FilterChain chain, Authentication authentication) throws IOException, ServletException{
-		logger.debug("Authentication secret = " + secret);
 		String token = Jwts.builder()
 			.setId(UUID.randomUUID().toString())
 			.setSubject(((org.springframework.security.core.userdetails.User) authentication.getPrincipal()).getUsername())

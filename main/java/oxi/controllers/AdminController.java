@@ -39,6 +39,7 @@ import oxi.errors.UserAlreadyExistException;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.MessageSource;
 import org.springframework.core.env.Environment;
@@ -86,6 +87,8 @@ public class AdminController{
 	@Autowired
 	private MessageSource messages;	
 	private String appURI = "/retailer";
+	@Value("${app.base-url}")
+	private String baseUrl;
 
 	/*
 	*
@@ -98,9 +101,7 @@ public class AdminController{
 		userDto.setPassword(RandomStringUtils.randomAlphanumeric(10));
 		User registeredUser = userAccountService.registerAccount(userDto);
 
-		String appUrl = 
-			"https://" + 
-			request.getServerName();
+		String appUrl = baseUrl;
 
 		logger.debug("registering OnUserInviteEvent");
 		eventPublisher.publishEvent(new OnUserInviteEvent(registeredUser, request.getLocale(), appUrl, userDto.getPassword()));

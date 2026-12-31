@@ -56,3 +56,7 @@ Thumbs.db
 bin/**
 build/**
 
+
+# Gradle #
+##########
+.gradle/

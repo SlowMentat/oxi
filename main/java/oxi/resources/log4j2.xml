@@ -14,23 +14,23 @@
         <!--=========================================-->
         <!--============   Spring Security   ========-->
         <!--=========================================-->
-        <Logger name="oxi.security" level="debug" additivity="false">
+        <Logger name="oxi.security" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="org.springframework.security" level="debug" additivity="false">
+        <Logger name="org.springframework.security" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="oxi.security.CsrfSecurityRequestMatcher" level="debug" additivity="false">
+        <Logger name="oxi.security.CsrfSecurityRequestMatcher" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="oorg.springframework.security.config.annotation.web.builders.HttpSecurity" level="debug" additivity="false">
+        <Logger name="oorg.springframework.security.config.annotation.web.builders.HttpSecurity" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
 
         <!--=========================================-->
         <!--============    Services    ============-->
         <!--=========================================-->
-        <Logger name="oxi.services.CustomUserDetailsService" level="debug" additivity="false">
+        <Logger name="oxi.services.CustomUserDetailsService" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
 
@@ -40,11 +40,11 @@
         <!--=========================================-->
 
         <!--This category contains all messages written by Hibernate. You can use this to analyze unspecific issues or to find categories used by Hibernate.  Be careful, setting this category to a fine log level might create a lot of log output.-->
-        <Logger name="org.hibernate" level="debug" additivity="false">
+        <Logger name="org.hibernate" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
         <!-- All SQL statements executed via JDBC are written to this log category.  You can use it together with org.hibernate.type.descriptor.sql to get more information about the JDBC parameters and results.-->
-        <Logger name="org.hibernate.SQL" level="debug" additivity="false">
+        <Logger name="org.hibernate.SQL" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
         <!--Hibernate writes the values bound to the JDBC parameters and extracted from the JDBC results to this log category.  This category should be used together with org.hibernate.SQL to also log the SQL statements.-->
@@ -52,7 +52,7 @@
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
         <!--Hibernate logs the state at flush time of max. 20 entities to this log category.-->
-        <Logger name="org.hibernate.pretty" level="debug" additivity="false">
+        <Logger name="org.hibernate.pretty" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
         <!--    Information about second level cache activities is written to this log category.-->
@@ -81,13 +81,13 @@
         <!--============    Jackson    =============-->
         <!--========================================-->
 
-        <Logger name="com.fasterxml.jackson.core" level="debug" additivity="false">
+        <Logger name="com.fasterxml.jackson.core" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="com.fasterxml.jackson" level="debug" additivity="false">
+        <Logger name="com.fasterxml.jackson" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-         <Logger name="org.springframework.data.rest.webmvc.jsonorg.springframework.data.rest.webmvc.json.PersistentEntityJackson2Module" level="trace" additivity="false">
+         <Logger name="org.springframework.data.rest.webmvc.jsonorg.springframework.data.rest.webmvc.json.PersistentEntityJackson2Module" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
         
@@ -102,27 +102,27 @@
         <Logger name="org.springframework.spring-webmvc" level="warn" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="org.springframework.data.spring-data-rest-webmvc" level="debug" additivity="false">
+        <Logger name="org.springframework.data.spring-data-rest-webmvc" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="oxi.controllers" level="debug" additivity="false">
+        <Logger name="oxi.controllers" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="oxi.models.dto" level="debug" additivity="false">
+        <Logger name="oxi.models.dto" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Logger name="oxi.services" level="debug" additivity="false">
-            <AppenderRef ref="ConsoleAppender" />
-        </Logger>
-
-         <Logger name="oxi.repositories" level="debug" additivity="false">
+        <Logger name="oxi.services" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
 
-         <Logger name="org.springframework.core.convert.support" level="debug" additivity="false">
+         <Logger name="oxi.repositories" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>
-        <Root level="debug">
+
+         <Logger name="org.springframework.core.convert.support" level="${env:LOG_LEVEL:-info}" additivity="false">
+            <AppenderRef ref="ConsoleAppender" />
+        </Logger>
+        <Root level="${env:LOG_LEVEL:-info}">
             <AppenderRef ref="ConsoleAppender" />
         </Root>
 
@@ -132,7 +132,7 @@
         <!--========================================-->
 
 
-        <!--<Logger name="org.springframework.data.mongodb" level="debug" additivity="false">
+        <!--<Logger name="org.springframework.data.mongodb" level="${env:LOG_LEVEL:-info}" additivity="false">
             <AppenderRef ref="ConsoleAppender" />
         </Logger>-->
     </Loggers>

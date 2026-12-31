@@ -140,7 +140,7 @@ public class SecurityConfiguration{
 		//@Resource
 		@Bean
 		public AuthenticationSuccessHandler myAuthenticationSuccesshandler(){
-			return new CustomLoginSuccessHandler("https://www.oxisalechannel.com/gs-convert-jar-to-war-0.1.0/consumer/profile");
+			return new CustomLoginSuccessHandler("/consumer/profile");
 		}
 	    //@Bean
 	    //public AuthenticationSuccessHandler authenticationSuccessHandler (){
@@ -322,7 +322,7 @@ public class SecurityConfiguration{
 		@Resource
 		private AuthenticationEntryPoint authenticationEntryPoint;	
 		private AuthenticationFailureHandler authenticationFailureHandler = new SimpleUrlAuthenticationFailureHandler();
-		private AuthenticationSuccessHandler authenticationSuccesshandler = new CustomLoginSuccessHandler("https://www.oxisalechannel.com/gs-convert-jar-to-war-0.1.0/consumer/profile");
+		private AuthenticationSuccessHandler authenticationSuccesshandler = new CustomLoginSuccessHandler("/consumer/profile");
 		private StatelessCsrfFilter statelessCsrfFilter = new StatelessCsrfFilter();
 	
 		@Resource

@@ -1,0 +1,96 @@
+plugins {
+    id 'java'
+    id 'war'
+    id 'org.springframework.boot' version '2.3.12.RELEASE'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+
+group = 'oxi'
+version = '0.1.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    set('elasticsearch.version', '7.6.2')
+    set('log4j2.version', '2.17.2')
+    blazeVersion = '1.5.1'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['main/java']
+        }
+        resources {
+            srcDirs = ['main/java/oxi/resources']
+        }
+    }
+    // The integration tests need test-only infrastructure that is not part of this repository.
+    test {
+        java {
+            srcDirs = []
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
+configurations {
+    all {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-log4j2'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-data-rest'
+    implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
+    implementation 'org.springframework.boot:spring-boot-starter-hateoas'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+
+    implementation "com.blazebit:blaze-persistence-core-api:${blazeVersion}"
+    implementation "com.blazebit:blaze-persistence-integration-spring-data-2.3:${blazeVersion}"
+    runtimeOnly "com.blazebit:blaze-persistence-core-impl:${blazeVersion}"
+    runtimeOnly "com.blazebit:blaze-persistence-integration-hibernate-5.4:${blazeVersion}"
+
+    implementation 'org.elasticsearch.client:transport:7.6.2'
+    implementation 'com.allanditzel:spring-security-csrf-token-filter:1.1'
+    implementation 'io.jsonwebtoken:jjwt:0.9.1'
+    implementation 'com.google.code.gson:gson'
+    implementation 'org.javatuples:javatuples:1.2'
+    implementation 'org.modelmapper:modelmapper:2.3.9'
+    implementation 'commons-io:commons-io:2.11.0'
+    implementation 'org.apache.commons:commons-lang3'
+    runtimeOnly 'mysql:mysql-connector-java'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xmaxerrs' << '1000'
+}
+
+bootWar {
+    enabled = false
+}
+
+war {
+    enabled = true
+    archiveFileName = 'spring-boot-application.war'
+}

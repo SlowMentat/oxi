@@ -287,6 +287,9 @@ public class OutfitRepositoryImpl implements OutfitRepositoryCustom {
 					//);
 					itemContent.setItem(item);
 					ItemDto itemDto = new ItemDto(itemContent);
+					if(item.getSizeChartId() != null){
+						itemDto.setSizeChartDto(new SizeChartDto(item.getSizeChartId().toString(), null, sizeChartIdToSizeGroupsMap.get(item.getSizeChartId())));
+					}
 					items.add(itemDto);
 				}
 				contentToItemMap.put(content, items);

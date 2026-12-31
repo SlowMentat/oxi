@@ -43,6 +43,7 @@ import oxi.errors.UserAlreadyExistException;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.MessageSource;
 import org.springframework.core.env.Environment;
@@ -90,6 +91,8 @@ public class AccountController{
 	@Autowired
 	private MessageSource messages;	
 	private String appURI = "/retailer";
+	@Value("${app.base-url}")
+	private String baseUrl;
 
 	/*
 	* Registers user account with provided details, given details are unique.  On successuful Registration, publishes OnRegistrationCompleteEvent.
@@ -106,12 +109,7 @@ public class AccountController{
 		//	throw new UserAlreadyExistException();
 		//}
 
-		String appUrl = 
-			"https://" + 
-			//"fitseeapp://shop/browse" +
-			request.getServerName() + ":" + 
-			//request.getServerPort() +  
-			request.getContextPath();
+		String appUrl = baseUrl + request.getContextPath();
 
 		logger.debug("registering OnRegistrationCompleteEvent");
 		eventPublisher.publishEvent(new OnRegistrationCompleteEvent(registeredUser, request.getLocale(), appUrl));
@@ -134,11 +132,7 @@ public class AccountController{
 				throw new UserAlreadyExistException();
 			}
 	
-			String appUrl = 
-				"https://" + 
-				request.getServerName() + ":" + 
-				//request.getServerPort() +  
-				request.getContextPath();
+			String appUrl = baseUrl + request.getContextPath();
 	
 			logger.debug("registering OnCompanyRegistrationCompleteEvent");
 			eventPublisher.publishEvent(new OnCompanyRegistrationCompleteEvent(registeredCompany, request.getLocale(), appUrl));
@@ -166,11 +160,7 @@ public class AccountController{
 		
 		if(existingUVT == null) throw new IllegalStateException("No verification token found");
 
-		String appUrl = 
-			"https://" + 
-			request.getServerName() + ":" + 
-			//request.getServerPort() +  
-			request.getContextPath();
+		String appUrl = baseUrl + request.getContextPath();
 
 
 		eventPublisher.publishEvent(new OnSendUserVerificationEvent(existingUVT, request.getLocale(), appUrl));
@@ -191,7 +181,6 @@ public class AccountController{
 	public ResponseEntity<?> sendPasswordVerificationEmail(final Principal principal, final HttpServletRequest request){
 
 		User user = userAccountService.getUserByUsername(principal.getName());
-		String baseUrl = "https://" + request.getServerName() + ":";
 		String appUrl = baseUrl + request.getContextPath();
 		
 		logger.debug("registering OnSendUserPasswordVerificationEvent");
@@ -218,7 +207,6 @@ public class AccountController{
 		//User user = new ObjectMapper().readValue(request.getInputStream(), User.class);
 		User user = userAccountService.getUserByEmail(email);
 
-		String baseUrl = "https://" + request.getServerName() + ":";
 		String appUrl = baseUrl + request.getContextPath();
 		
 		logger.debug("registering OnSendUserPasswordVerificationEvent");

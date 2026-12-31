@@ -433,7 +433,7 @@ public class UserAccountService /*implements IAccountService<IVerificationToken>
 
 		// Create new user password verification token.
 		if(existingUPVT == null){
-			updatedUPVT = createUserPasswordVerificationToken(user, null);
+			updatedUPVT = createUserPasswordVerificationToken(user, refreshedToken);
 		}
 		// Replace exisitng user password verification token.
 		else{
